@@ -76,7 +76,7 @@ if (!data.ok || !stage) {
     const resolvedCurrent = resolveMonth(current, scenario, dotTotal);
     writeHead(view, scenario, original, current, state.blend);
     if (builtView !== view) {
-      posters = buildStage(stage, view);
+      posters = buildStage(stage, view, original.shortLabel, current.shortLabel);
       builtView = view;
     }
     paintStage(posters, view, resolvedOriginal, resolvedCurrent, categories, state.blend, dotTotal, scenario);
@@ -152,19 +152,71 @@ function writeHead(
   document.title = `${title.textContent} — 2,500 dots`;
 }
 
-function buildStage(stage: HTMLElement, view: ViewName): PosterView[] {
+function buildStage(stage: HTMLElement, view: ViewName, fromLabel: string, toLabel: string): PosterView[] {
   stage.replaceChildren();
   if (view === "side") {
-    const grid = h("div", { class: "compare" });
     const left = buildPoster(true);
     const right = buildPoster(true);
-    grid.append(left.root, right.root);
-    stage.append(grid);
+    left.root.dataset.compareSlide = "0";
+    right.root.dataset.compareSlide = "1";
+    const track = h("div", {
+      class: "compare-track",
+      tabindex: "0",
+      role: "region",
+      "aria-roledescription": "carousel",
+      "aria-label": `Side by side charts. Swipe or use the controls to switch between ${fromLabel} and ${toLabel}.`,
+    });
+    track.append(left.root, right.root);
+    const dots = h("div", { class: "compare-dots", role: "tablist", "aria-label": "Which month to show" });
+    const fromDot = compareDot(fromLabel, 0, true);
+    const toDot = compareDot(toLabel, 1, false);
+    dots.append(fromDot, toDot);
+    const hint = h("p", { class: "compare-hint" }, ["Swipe between months"]);
+    const shell = h("div", { class: "compare" });
+    shell.append(hint, track, dots);
+    stage.append(shell);
+    wireCompareSwipe(track, [fromDot, toDot]);
     return [left, right];
   }
   const poster = buildPoster(false);
   stage.append(poster.root);
   return [poster];
+}
+
+function compareDot(label: string, index: number, current: boolean): HTMLButtonElement {
+  const button = h("button", {
+    type: "button",
+    class: "compare-dot",
+    role: "tab",
+    "aria-selected": current ? "true" : "false",
+    "aria-label": label,
+    "data-index": String(index),
+  });
+  button.append(h("span", { class: "compare-dot-pip", "aria-hidden": "true" }), document.createTextNode(label));
+  return button;
+}
+
+function wireCompareSwipe(track: HTMLElement, dots: HTMLButtonElement[]) {
+  const slides = [...track.querySelectorAll<HTMLElement>(".poster")];
+  const sync = () => {
+    const width = track.clientWidth || 1;
+    const index = Math.min(slides.length - 1, Math.max(0, Math.round(track.scrollLeft / width)));
+    dots.forEach((dot, i) => {
+      const on = i === index;
+      dot.setAttribute("aria-selected", on ? "true" : "false");
+      dot.classList.toggle("is-active", on);
+    });
+  };
+  track.addEventListener("scroll", () => sync(), { passive: true });
+  for (const dot of dots) {
+    dot.addEventListener("click", () => {
+      const index = Number(dot.dataset.index);
+      if (!Number.isFinite(index) || !slides[index]) return;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      track.scrollTo({ left: index * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
+    });
+  }
+  sync();
 }
 
 function paintStage(

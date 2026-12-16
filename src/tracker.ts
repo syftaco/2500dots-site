@@ -44,6 +44,11 @@ if (!data.ok) {
   };
   for (const input of inputs) input.addEventListener("change", render);
   render();
+  let resizeTimer = 0;
+  window.addEventListener("resize", () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(render, 120);
+  });
 }
 
 function selectedScenario(inputs: HTMLInputElement[]): ScenarioName {
@@ -103,10 +108,25 @@ function renderShares(
   const detailHost = document.querySelector("#detail");
   if (!stackedHost || !detailHost) return;
   const segments = shareSegments(resolvedMonths, dotTotal);
+  const stackedScroll = h("div", { class: "chart-scroll" });
+  const detailScroll = h("div", { class: "chart-scroll" });
   const stacked = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   stacked.classList.add("share-chart");
   const detail = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   detail.classList.add("share-chart");
+  stackedScroll.append(stacked);
+  detailScroll.append(detail);
+  const key = h("ul", { class: "share-key" });
+  for (const segment of segments) {
+    if (segment.type === "gap") {
+      key.append(h("li", {}, [`${segment.label}: no estimate. Not interpolated.`]));
+    } else {
+      key.append(h("li", {}, [`${segment.point.label}: ${segment.point.detail}`]));
+    }
+  }
+  stackedHost.replaceChildren(stackedScroll, key);
+  detailHost.replaceChildren(detailScroll);
+  const width = Math.max(stackedScroll.clientWidth, detailScroll.clientWidth, 280);
   const summary = segments
     .filter((segment): segment is Extract<ShareSegment, { type: "bar" }> => segment.type === "bar")
     .map((segment) => `${segment.point.label}: ${segment.point.detail}`)
@@ -118,6 +138,7 @@ function renderShares(
     segments,
     categories,
     `Share of the population. ${summary}.${gapText} Paying and coding are the thin slices at the top.`,
+    width,
   );
   const paid = categories.find((category) => category.id === "paid");
   const coding = categories.find((category) => category.id === "coding");
@@ -128,22 +149,9 @@ function renderShares(
       paid,
       coding,
       `Paying and coding only, on their own scale, ${scenarioWord(scenario)}. ${summary}.${gapText}`,
+      width,
     );
   }
-  const key = h("ul", { class: "share-key" });
-  for (const segment of segments) {
-    if (segment.type === "gap") {
-      key.append(h("li", {}, [`${segment.label}: no estimate. Not interpolated.`]));
-    } else {
-      key.append(h("li", {}, [`${segment.point.label}: ${segment.point.detail}`]));
-    }
-  }
-  const stackedScroll = h("div", { class: "chart-scroll" });
-  stackedScroll.append(stacked);
-  stackedHost.replaceChildren(stackedScroll, key);
-  const detailScroll = h("div", { class: "chart-scroll" });
-  detailScroll.append(detail);
-  detailHost.replaceChildren(detailScroll);
 }
 
 function shareSegments(resolvedMonths: ResolvedMonth[], dotTotal: number): ShareSegment[] {

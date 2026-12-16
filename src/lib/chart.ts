@@ -93,14 +93,28 @@ function text(
   return node;
 }
 
-export function drawStackedShares(svg: SVGSVGElement, segments: ShareSegment[], categories: Category[], summary: string) {
-  const width = 720;
-  const height = 420;
+export function drawStackedShares(
+  svg: SVGSVGElement,
+  segments: ShareSegment[],
+  categories: Category[],
+  summary: string,
+  cssWidth = 720,
+) {
+  const width = Math.max(280, Math.round(cssWidth));
+  const height = Math.max(300, Math.round(width * 0.58));
+  const narrow = width < 520;
+  const pad = {
+    l: narrow ? 36 : 46,
+    r: narrow ? 10 : 16,
+    t: 12,
+    b: narrow ? 40 : 48,
+  };
+  const labelSize = narrow ? "12" : "13";
+  const tickSize = narrow ? "10" : "11";
   svg.replaceChildren();
   svg.setAttribute("role", "img");
   svg.setAttribute("aria-label", summary);
   svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-  const pad = { l: 46, r: 16, t: 12, b: 48 };
   const plotH = height - pad.t - pad.b;
   const plotW = width - pad.l - pad.r;
   const plotRight = pad.l + plotW;
@@ -117,17 +131,17 @@ export function drawStackedShares(svg: SVGSVGElement, segments: ShareSegment[], 
     );
     svg.append(
       text(`${tick}%`, {
-        x: String(pad.l - 8),
+        x: String(pad.l - 6),
         y: String(y + 4),
         "text-anchor": "end",
         fill: "#5c564e",
-        "font-size": "11",
+        "font-size": tickSize,
       }),
     );
   }
   placeSegments(segments, plotW, pad.l, (x, barWidth, segment) => {
     if (segment.type === "gap") {
-      drawGap(svg, x, barWidth, pad.t, plotH, segment.label, segment.detail);
+      drawGap(svg, x, barWidth, pad.t, plotH, segment.label, segment.detail, narrow);
       return;
     }
     let y = pad.t + plotH;
@@ -152,7 +166,7 @@ export function drawStackedShares(svg: SVGSVGElement, segments: ShareSegment[], 
             y: String(y + slice / 2 + 4),
             "text-anchor": "middle",
             fill: "#1c1915",
-            "font-size": "13",
+            "font-size": labelSize,
           }),
         );
       }
@@ -160,10 +174,10 @@ export function drawStackedShares(svg: SVGSVGElement, segments: ShareSegment[], 
     svg.append(
       text(segment.point.label, {
         x: String(x + barWidth / 2),
-        y: String(pad.t + plotH + 22),
+        y: String(pad.t + plotH + (narrow ? 18 : 22)),
         "text-anchor": "middle",
         fill: "#1c1915",
-        "font-size": "13",
+        "font-size": labelSize,
       }),
     );
   });
@@ -175,14 +189,24 @@ export function drawDetailShares(
   paid: Category,
   coding: Category,
   summary: string,
+  cssWidth = 720,
 ) {
-  const width = 720;
-  const height = 360;
+  const width = Math.max(280, Math.round(cssWidth));
+  const height = Math.max(280, Math.round(width * 0.5));
+  const narrow = width < 520;
+  const pad = {
+    l: narrow ? 40 : 52,
+    r: narrow ? 10 : 16,
+    t: narrow ? 24 : 28,
+    b: narrow ? 44 : 56,
+  };
+  const labelSize = narrow ? "12" : "13";
+  const tickSize = narrow ? "10" : "11";
+  const valueSize = narrow ? "11" : "12";
   svg.replaceChildren();
   svg.setAttribute("role", "img");
   svg.setAttribute("aria-label", summary);
   svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-  const pad = { l: 52, r: 16, t: 28, b: 56 };
   const plotH = height - pad.t - pad.b;
   const plotW = width - pad.l - pad.r;
   const plotRight = pad.l + plotW;
@@ -207,35 +231,36 @@ export function drawDetailShares(
     );
     svg.append(
       text(formatTick(tick), {
-        x: String(pad.l - 8),
+        x: String(pad.l - 6),
         y: String(y + 4),
         "text-anchor": "end",
         fill: "#5c564e",
-        "font-size": "11",
+        "font-size": tickSize,
       }),
     );
   }
   placeSegments(segments, plotW, pad.l, (x, barWidth, segment) => {
     if (segment.type === "gap") {
-      drawGap(svg, x, barWidth, pad.t, plotH, segment.label, segment.detail);
+      drawGap(svg, x, barWidth, pad.t, plotH, segment.label, segment.detail, narrow);
       return;
     }
     const pair = [
       { category: paid, fraction: segment.point.shares.paid },
       { category: coding, fraction: segment.point.shares.coding },
     ];
-    const narrow = Math.min(34, (barWidth - 12) / 2);
-    const origin = x + (barWidth - (narrow * 2 + 12)) / 2;
+    const gap = narrow ? 8 : 12;
+    const narrowBar = Math.min(narrow ? 28 : 34, (barWidth - gap) / 2);
+    const origin = x + (barWidth - (narrowBar * 2 + gap)) / 2;
     pair.forEach((item, index) => {
       const slice = (item.fraction / ceiling) * plotH;
-      const barX = origin + index * (narrow + 12);
+      const barX = origin + index * (narrowBar + gap);
       const barY = pad.t + plotH - slice;
       if (slice > 0) {
         svg.append(
           svgEl("rect", {
             x: String(barX),
             y: String(barY),
-            width: String(narrow),
+            width: String(narrowBar),
             height: String(slice),
             fill: item.category.color,
           }),
@@ -243,21 +268,21 @@ export function drawDetailShares(
       }
       svg.append(
         text(fmtPercent(item.fraction * 100), {
-          x: String(barX + narrow / 2),
-          y: String(Math.max(pad.t - 8, barY - 8)),
+          x: String(barX + narrowBar / 2),
+          y: String(Math.max(pad.t - 6, barY - 6)),
           "text-anchor": "middle",
           fill: "#1c1915",
-          "font-size": "12",
+          "font-size": valueSize,
         }),
       );
     });
     svg.append(
       text(segment.point.label, {
         x: String(x + barWidth / 2),
-        y: String(pad.t + plotH + 24),
+        y: String(pad.t + plotH + (narrow ? 20 : 24)),
         "text-anchor": "middle",
         fill: "#1c1915",
-        "font-size": "13",
+        "font-size": labelSize,
       }),
     );
   });
@@ -302,8 +327,8 @@ function placeSegments(
 ) {
   const bars = segments.filter((segment) => segment.type === "bar").length;
   const gaps = segments.filter((segment) => segment.type === "gap").length;
-  let barW = 78;
-  let gapW = gaps ? 180 : 0;
+  let barW = plotW < 420 ? 64 : 78;
+  let gapW = gaps ? (plotW < 420 ? 96 : 180) : 0;
   let total = bars * barW + gaps * gapW;
   if (total > plotW && total > 0) {
     const scale = plotW / total;
@@ -327,6 +352,7 @@ function drawGap(
   plotH: number,
   label: string,
   detail: string,
+  narrow = false,
 ) {
   const mid = x + width / 2;
   svg.append(
@@ -339,7 +365,9 @@ function drawGap(
       "stroke-dasharray": "2 6",
     }),
   );
-  const boxW = Math.min(148, Math.max(0, width - 12));
+  const fontSize = narrow ? "11" : "12";
+  const boxW = Math.min(narrow ? 120 : 148, Math.max(0, width - (narrow ? 4 : 12)));
+  if (boxW < 48) return;
   svg.append(
     svgEl("rect", {
       x: String(mid - boxW / 2),
@@ -355,7 +383,7 @@ function drawGap(
       y: String(top + plotH / 2 - 2),
       "text-anchor": "middle",
       fill: "#5c564e",
-      "font-size": "12",
+      "font-size": fontSize,
     }),
   );
   svg.append(
@@ -364,7 +392,7 @@ function drawGap(
       y: String(top + plotH / 2 + 16),
       "text-anchor": "middle",
       fill: "#5c564e",
-      "font-size": "12",
+      "font-size": fontSize,
     }),
   );
 }
