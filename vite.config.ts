@@ -46,6 +46,7 @@ function footer(): string {
   return `<footer class="site-footer">
       <p>Original chart by <a href="https://x.com/damianplayer/status/2025234388137468387" rel="noopener noreferrer" target="_blank">Damian Player</a> (@damianplayer), 21 February 2026<span class="sr-only"> (opens in a new tab)</span>. Maintained by Benjamin Blyth of <a href="https://two-hills.co.uk" rel="noopener noreferrer" target="_blank">Two Hills</a><span class="sr-only"> (opens in a new tab)</span>.</p>
       <p>The December 2026 figures are estimates. Sources, the dot maths, and which numbers are reported rather than estimated are on the <a href="methodology.html">methodology page</a>.</p>
+      <p>This site uses privacy-friendly, cookie-free analytics by <a href="https://plausible.io" rel="noopener noreferrer" target="_blank">Plausible</a><span class="sr-only"> (opens in a new tab)</span>.</p>
     </footer>`;
 }
 
