@@ -1,0 +1,17 @@
+# Four real HTML pages, plus 404.html. Netlify serves each file at its own path.
+# An unknown address uses 404.html with status 404, which Netlify does when that
+# file is in the publish directory. There is no rewrite of every path to index.html.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# The home page is also a file named index.html. Send that path to the canonical URL.
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true

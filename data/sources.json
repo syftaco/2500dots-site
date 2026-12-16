@@ -1,0 +1,133 @@
+{
+  "about": "Bibliography for the tracker. Add a source here, then cite its id from a month or a timeline point, and add the link on the methodology page. The check script compares these URLs with methodology.html.",
+  "sources": [
+    {
+      "id": "damian-x",
+      "title": "Original post by Damian Player on X",
+      "publisher": "X",
+      "date": "2026-02-21",
+      "dateLabel": "21 Feb 2026",
+      "url": "https://x.com/damianplayer/status/2025234388137468387"
+    },
+    {
+      "id": "damian-linkedin",
+      "title": "Same chart on LinkedIn",
+      "publisher": "LinkedIn",
+      "date": "2026-02-23",
+      "dateLabel": "23 Feb 2026",
+      "url": "https://www.linkedin.com/posts/damianplayer_your-timeline-convinced-you-ai-is-in-a-bubble-activity-7431688494709731328-HHHD"
+    },
+    {
+      "id": "legaltek",
+      "title": "The World's Most Viral AI Chart Cited Zero Sources",
+      "publisher": "LegalTek.ai",
+      "date": "2026-03-05",
+      "dateLabel": "5 Mar 2026",
+      "url": "https://legaltek.ai/blog/ai-adoption-chart"
+    },
+    {
+      "id": "gerlyn",
+      "title": "Why That Viral '2,500 Dots' AI Graphic Is More Misleading Than You Think",
+      "publisher": "Gerlyn Tiigemäe",
+      "date": "2026-03-20",
+      "dateLabel": "20 Mar 2026",
+      "url": "https://gerlyn.substack.com/p/why-that-viral-2500-dots-ai-graphic"
+    },
+    {
+      "id": "statisticstimes",
+      "title": "World population 2026",
+      "publisher": "StatisticsTimes",
+      "date": "2026-12-16",
+      "dateLabel": "16 Dec 2026",
+      "url": "https://statisticstimes.com/demographics/world-population.php"
+    },
+    {
+      "id": "datareportal",
+      "title": "Digital 2027: AI use around the world",
+      "publisher": "DataReportal",
+      "date": "2026-10-21",
+      "dateLabel": "21 Oct 2026",
+      "url": "https://datareportal.com/reports/digital-2027-ai-use-around-the-world"
+    },
+    {
+      "id": "verge-chatgpt",
+      "title": "ChatGPT now has 1.2 billion weekly users",
+      "publisher": "The Verge",
+      "date": "2026-09-29",
+      "dateLabel": "29 Sep 2026",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1002265/chatgpt-now-has-1-2-billion-weekly-users-openai-says"
+    },
+    {
+      "id": "google-gemini",
+      "title": "Gemini app hits 1 billion monthly users",
+      "publisher": "Google",
+      "date": "2026-08-11",
+      "dateLabel": "11 Aug 2026",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/one-billion-monthly-users/"
+    },
+    {
+      "id": "microsoft-diffusion",
+      "title": "The continued state of global AI diffusion in 2026",
+      "publisher": "Microsoft",
+      "date": "2026-09-21",
+      "dateLabel": "21 Sep 2026",
+      "url": "https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/"
+    },
+    {
+      "id": "crypto-briefing",
+      "title": "ChatGPT tops 100 million paying users",
+      "publisher": "Crypto Briefing",
+      "date": "2026-12-02",
+      "dateLabel": "2 Dec 2026",
+      "url": "https://cryptobriefing.com/chatgpt-100-million-paying-users/"
+    },
+    {
+      "id": "microsoft-earnings",
+      "title": "Microsoft FY26 Q4 earnings",
+      "publisher": "Microsoft",
+      "date": "2026-07-29",
+      "dateLabel": "29 Jul 2026",
+      "url": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q4"
+    },
+    {
+      "id": "anthropic-s1",
+      "title": "Anthropic S-1/A filing",
+      "publisher": "US SEC",
+      "date": null,
+      "dateLabel": "Sep 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm"
+    },
+    {
+      "id": "slashdata",
+      "title": "Sizing programming language communities, Q1 2026",
+      "publisher": "SlashData",
+      "date": "2026-04-17",
+      "dateLabel": "17 Apr 2026",
+      "url": "https://www.slashdata.co/research/sizing-programming-language-communities-q1-2026"
+    },
+    {
+      "id": "stackoverflow",
+      "title": "Stack Overflow 2026 survey: AI tool usage",
+      "publisher": "Stack Overflow",
+      "date": "2026-10-06",
+      "dateLabel": "6 Oct 2026",
+      "url": "https://survey.stackoverflow.co/2026/ai/data/ai-select"
+    },
+    {
+      "id": "crn-codex",
+      "title": "OpenAI channel chief on Codex users",
+      "publisher": "CRN",
+      "date": null,
+      "dateLabel": "Late 2026",
+      "url": "https://www.crn.com/news/ai/2026/openai-channel-chief-huge-codex-dots-and-ai-security-opportunities-for-partners-today"
+    },
+    {
+      "id": "travis-hellstrom",
+      "title": "How many people use AI?",
+      "publisher": "Travis Hellstrom",
+      "date": "2026-12-02",
+      "dateLabel": "2 Dec 2026",
+      "url": "https://travishellstrom.com/ai-adoption/"
+    }
+  ]
+}

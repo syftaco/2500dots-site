@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="A month-by-month tracker of global AI adoption. Only months with a real chart or estimate are shown."
+    />
+    <title>Monthly tracker — 2,500 dots</title>
+    <link rel="canonical" href="https://2500dots.com/tracker.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="2,500 dots" />
+    <meta property="og:url" content="https://2500dots.com/tracker.html" />
+    <meta property="og:title" content="Monthly tracker — 2,500 dots" />
+    <meta property="og:description" content="A month-by-month tracker of global AI adoption. Only months with a real chart or estimate are shown." />
+    <meta property="og:image" content="https://2500dots.com/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Monthly tracker — 2,500 dots" />
+    <meta name="twitter:description" content="A month-by-month tracker of global AI adoption. Only months with a real chart or estimate are shown." />
+    <meta name="twitter:image" content="https://2500dots.com/og.png" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <div class="wrap">
+      <!--SHELL_HEADER-->
+      <main id="content">
+        <div class="page-head">
+          <p class="kicker">Monthly tracker</p>
+          <h1>Month by month</h1>
+          <p class="deck">
+            Only February 2026 and December 2026 are filled in. February is the original chart. December is an estimate. The months between them are left blank on purpose.
+          </p>
+        </div>
+        <fieldset id="scenario-control" class="tracker-scenario">
+          <legend>Scenario for estimates</legend>
+          <div class="segment">
+            <label class="choice">
+              <input type="radio" name="scenario" value="low" />
+              <span>Low</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="scenario" value="central" checked />
+              <span>Central</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="scenario" value="high" />
+              <span>High</span>
+            </label>
+          </div>
+          <p class="hint">This changes months that have a low, central and high case. The February chart does not.</p>
+        </fieldset>
+        <div id="tracker">
+          <section class="block" aria-labelledby="months-title">
+            <h2 id="months-title">The months on file</h2>
+            <div class="multiples" id="multiples"></div>
+          </section>
+          <section class="block" aria-labelledby="share-title">
+            <h2 id="share-title">Share of the population</h2>
+            <p class="deck">
+              Each bar is a month in the data file. Grey is never used AI. Green is a free chatbot. Paying and coding are the thin slices at the top. The list under the chart gives every share. Nothing is drawn through the empty months.
+            </p>
+            <div id="stacked"></div>
+          </section>
+          <section class="block" aria-labelledby="detail-title">
+            <h2 id="detail-title">Paying and coding, on their own scale</h2>
+            <p class="deck">
+              Yellow is paying. Red is a coding scaffold. The scale is only tall enough for those two groups, so February's single red dot is not lost against the whole population.
+            </p>
+            <div id="detail"></div>
+          </section>
+          <section class="block" aria-labelledby="table-title">
+            <h2 id="table-title">The figures</h2>
+            <div class="table-wrap" id="month-table" tabindex="0" aria-label="Monthly figures. Scroll sideways if the columns do not fit."></div>
+          </section>
+        </div>
+        <noscript>
+          <p class="callout">The tracker is drawn with JavaScript from data/months.json. The December and February figures are also on the methodology page.</p>
+        </noscript>
+      </main>
+      <!--SHELL_FOOTER-->
+    </div>
+    <script type="module" src="/src/tracker.ts"></script>
+  </body>
+</html>

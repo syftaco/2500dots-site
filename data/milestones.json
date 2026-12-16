@@ -1,0 +1,160 @@
+{
+  "about": "Timeline points in the order of sort. sort is used only for ordering and is not shown. Set dateLabel when the source has no single day, and leave date null. Do not invent a day in the text people read.",
+  "milestones": [
+    {
+      "id": "original-chart",
+      "date": "2026-02-21",
+      "dateLabel": null,
+      "sort": "2026-02-21",
+      "kind": "snapshot",
+      "monthId": "2026-02",
+      "title": "Original chart posted on X",
+      "body": "Damian Player (@damianplayer) posted the chart on X on Saturday 21 February 2026 at 15:41 GMT, with the caption: “your timeline convinced you AI is in a bubble. talk to a boomer above the age 35 for 5 minutes. most people don't even know what claude is. kind of wild when you zoom out.” It is 2,500 dots for 8.1 billion people, each dot about 3.2 million, coloured by the most advanced AI interaction: 2,100 never used AI, 392 free chatbot, 7 paying and 1 coding scaffold. The chart cites no sources. Its 16% user figure closely matches Microsoft's AI Economy Institute finding that 16.3% of the world's working-age population used generative AI in the second half of 2025, in a report published on 8 January 2026. The paid and coding figures appear to be the author's own estimates.",
+      "sourceIds": ["damian-x"]
+    },
+    {
+      "id": "linkedin",
+      "date": "2026-02-23",
+      "dateLabel": null,
+      "sort": "2026-02-23",
+      "kind": "context",
+      "monthId": null,
+      "title": "The same chart on LinkedIn",
+      "body": "He posted the same chart and the same caption on LinkedIn on 23 February 2026.",
+      "sourceIds": ["damian-linkedin"]
+    },
+    {
+      "id": "fact-checks",
+      "date": "2026-03-05",
+      "dateLabel": "5–20 March 2026",
+      "sort": "2026-03-05",
+      "kind": "context",
+      "monthId": null,
+      "title": "Fact-checks of the viral chart",
+      "body": "The chart spread across X, LinkedIn, Threads and Reddit within days. LegalTek.ai (5 March 2026) and Gerlyn Tiigemäe (20 March 2026) fact-checked it. The original undercounted its paying and coding groups at the time. Fact-checks in March 2026 put them at roughly 60–85 million and 6–25 million.",
+      "sourceIds": ["legaltek", "gerlyn"]
+    },
+    {
+      "id": "slashdata",
+      "date": "2026-04-17",
+      "dateLabel": null,
+      "sort": "2026-04-17",
+      "kind": "measurement",
+      "monthId": null,
+      "title": "About 50 million active developers",
+      "body": "SlashData's Q1 2026 estimate, published 17 April 2026, puts active software developers worldwide at about 50 million. The December coding-scaffold estimate starts from this.",
+      "sourceIds": ["slashdata"]
+    },
+    {
+      "id": "microsoft-earnings",
+      "date": "2026-07-29",
+      "dateLabel": null,
+      "sort": "2026-07-29",
+      "kind": "measurement",
+      "monthId": null,
+      "title": "Copilot seats and GitHub Copilot users",
+      "body": "On its FY26 Q4 earnings call, Microsoft said Microsoft 365 Copilot had more than 30 million paid seats. There has been no published update to that seat count since. GitHub Copilot had 50 million users in total, a cumulative count.",
+      "sourceIds": ["microsoft-earnings"]
+    },
+    {
+      "id": "gemini",
+      "date": "2026-08-11",
+      "dateLabel": null,
+      "sort": "2026-08-11",
+      "kind": "measurement",
+      "monthId": null,
+      "title": "Gemini passes a billion monthly users",
+      "body": "Google said the Gemini app had passed 1 billion monthly users. ChatGPT and Gemini overlap, so the two headlines cannot be added together.",
+      "sourceIds": ["google-gemini"]
+    },
+    {
+      "id": "microsoft-diffusion",
+      "date": "2026-09-21",
+      "dateLabel": null,
+      "sort": "2026-09-21",
+      "kind": "measurement",
+      "monthId": null,
+      "title": "A stricter use measure: 18.8%",
+      "body": "Microsoft's stricter measure, working-age people using generative AI for at least 90 minutes a month, was 18.8% in June 2026, about 1 billion people.",
+      "sourceIds": ["microsoft-diffusion"]
+    },
+    {
+      "id": "chatgpt-weekly",
+      "date": "2026-09-29",
+      "dateLabel": null,
+      "sort": "2026-09-29",
+      "kind": "measurement",
+      "monthId": null,
+      "title": "ChatGPT passes 1.2 billion weekly users",
+      "body": "OpenAI said at DevDay that ChatGPT had passed 1.2 billion weekly users. The Verge reported it the same day.",
+      "sourceIds": ["verge-chatgpt"]
+    },
+    {
+      "id": "anthropic",
+      "date": "2026-09-30",
+      "dateLabel": null,
+      "sort": "2026-09-30",
+      "kind": "measurement",
+      "monthId": null,
+      "title": "About 40 million smaller Anthropic customers",
+      "body": "Anthropic's S-1/A filing lists about 40 million customers paying under $100,000 a year, as of 30 September 2026. The count includes API users as well as Claude subscribers, so it is not a count of coding-scaffold users or of consumer subscribers alone.",
+      "sourceIds": ["anthropic-s1"]
+    },
+    {
+      "id": "stackoverflow",
+      "date": "2026-10-06",
+      "dateLabel": null,
+      "sort": "2026-10-06",
+      "kind": "measurement",
+      "monthId": null,
+      "title": "65.9% of developers use AI coding tools at work",
+      "body": "In Stack Overflow's 2026 Developer Survey, 65.9% of developers use AI coding assistants or agents at work. Applied to SlashData's 50 million active developers, that is roughly 33 million people.",
+      "sourceIds": ["stackoverflow"]
+    },
+    {
+      "id": "datareportal",
+      "date": "2026-10-21",
+      "dateLabel": null,
+      "sort": "2026-10-21",
+      "kind": "measurement",
+      "monthId": null,
+      "title": "3.24 billion monthly users, overlap removed",
+      "body": "DataReportal's Digital 2027 report estimated 3.24 billion monthly users of the top AI platforms in October 2026, 38.9% of the world. The figure tries to remove people counted on more than one platform. It is the anchor for the December estimate of how many people have used AI.",
+      "sourceIds": ["datareportal"]
+    },
+    {
+      "id": "codex",
+      "date": null,
+      "dateLabel": "Late 2026",
+      "sort": "2026-11-30",
+      "sortNote": "The CRN piece does not give a day. This sort value only places the point after the October sources and before December. It is not shown.",
+      "kind": "measurement",
+      "monthId": null,
+      "title": "Codex at about 35 million weekly users",
+      "body": "OpenAI's channel chief, quoted by CRN, put Codex at about 35 million weekly active users, including some people who are not developers. The piece does not give an exact day, so this point is ordered between the October sources and December and is labelled only as late 2026.",
+      "sourceIds": ["crn-codex"]
+    },
+    {
+      "id": "paying-and-weekly",
+      "date": "2026-12-02",
+      "dateLabel": null,
+      "sort": "2026-12-02",
+      "kind": "measurement",
+      "monthId": null,
+      "title": "100 million paying ChatGPT users, and a weekly cross-check",
+      "body": "OpenAI said ChatGPT had more than 100 million paying users across consumer and business plans. Crypto Briefing reported it on 2 December 2026. Measured weekly, as one independent tracker does, December comes out nearer 1.9 billion users (Travis Hellstrom, 2 December 2026).",
+      "sourceIds": ["crypto-briefing", "travis-hellstrom"]
+    },
+    {
+      "id": "december-update",
+      "date": "2026-12-16",
+      "dateLabel": null,
+      "sort": "2026-12-16",
+      "kind": "snapshot",
+      "monthId": "2026-12",
+      "title": "This update",
+      "body": "World population 8.333 billion on 16 December 2026 (StatisticsTimes, interpolating UN World Population Prospects), so each dot is about 3.33 million people. Central estimate: about 5.1 billion have never used AI (1,540 dots), about 3.0 billion are free chatbot users (903 dots), about 150 million pay (45 dots) and about 40 million use a coding scaffold (12 dots). Ranges: never used 4.8–5.5 billion, free chatbot 2.7–3.3 billion, paying 110–190 million, coding scaffold 30–55 million. These are estimates. December uses monthly users; the February chart sits closer to a weekly-active count.",
+      "sourceIds": ["statisticstimes", "datareportal"]
+    }
+  ]
+}
